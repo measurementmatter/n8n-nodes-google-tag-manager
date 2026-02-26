@@ -1,0 +1,57 @@
+{
+  "name": "@measurementmatter/n8n-nodes-google-tag-manager",
+  "version": "1.0.0",
+  "description": "Community node for n8n to interact with the Google Tag Manager API v2",
+  "keywords": [
+    "n8n-community-node-package",
+    "google-tag-manager",
+    "gtm",
+    "gtm-node",
+    "gtm-n8n",
+    "gtm-n8n-node",
+    "gtm-n8n-node-package"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/measurementmatter/n8n-nodes-google-tag-manager",
+  "author": {
+    "name": "Measurement Matter",
+    "email": "contact@measurementmatter.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/measurementmatter/n8n-nodes-google-tag-manager.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials",
+    "lintfix": "eslint nodes credentials --fix",
+    "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials"
+  },
+  "files": [
+    "dist",
+    "index.js"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/GoogleTagManagerApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/GoogleTagManager/GoogleTagManager.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "~5.45",
+    "eslint-plugin-n8n-nodes-base": "^1.11.0",
+    "gulp": "^5.0.0",
+    "n8n-workflow": "*",
+    "prettier": "^2.7.1",
+    "typescript": "~4.8.4"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
